@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
             {
                 _lives = maxLives;
             }
-            else if (value < 0)
+            else if (value <= 0)
             {
                 _lives = 0;
                 GameOver();
@@ -89,6 +89,13 @@ public class GameManager : MonoBehaviour
             string curSceneName = SceneManager.GetActiveScene().name;
             string sceneToLoad = (curSceneName == "Title") ? "Game" : "Title";
 
+            //Resert player stats when starting a new game 
+            if (curSceneName == "Title")
+            {
+                _lives = 3;
+                _score = 0;
+            }
+
             SceneManager.LoadScene(sceneToLoad);
         }
 
@@ -113,6 +120,7 @@ public class GameManager : MonoBehaviour
     private void GameOver()
     {
         Debug.Log("Game Over Triggered");
+        SceneManager.LoadScene("GameOver");
         //game over scene switching logic can happen here
     }
 

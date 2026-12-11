@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Events;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,6 +12,10 @@ public class GameManager : MonoBehaviour
 
     #region Lives and Score
     public int maxLives = 9;
+
+    // Notify the UI whenever lives change
+    public UnityEvent<int> OnLivesChanged = new UnityEvent<int>();
+
     private int _lives = 3;
     public int lives
     {
@@ -36,6 +41,7 @@ public class GameManager : MonoBehaviour
                 _lives = value;
             }
 
+            OnLivesChanged.Invoke(_lives);
             Debug.Log($"Lives have changed to {_lives}");
         }
     }

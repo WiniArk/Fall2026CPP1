@@ -37,6 +37,10 @@ public abstract class BaseEnemy : MonoBehaviour
             anim.SetTrigger("Death");
             //destroy the gameobject after a certain period of time to allow the death animation to play
 
+            AudioPlayback.Instance.RequestOneShotSound(
+                AudioPlayback.Instance.enemyDeathSound,
+                AudioPlayback.Instance.sfxMixer);
+
             if (transform.parent != null)
             {
                 Destroy(transform.parent.gameObject, 0.5f);

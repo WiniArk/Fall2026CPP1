@@ -43,6 +43,11 @@ public class WalkerEnemy : BaseEnemy
         {
             anim.SetTrigger("Squish");
             // Optionally, you can add logic to disable the enemy's movement or other behaviors here
+
+            AudioPlayback.Instance.RequestOneShotSound(
+                AudioPlayback.Instance.enemyDeathSound,
+                AudioPlayback.Instance.sfxMixer);
+                
             Destroy(transform.parent.gameObject, 0.5f); // Destroy the parent object after a delay to allow the squish animation to play
             return; // Exit the method to prevent further damage processing
         }

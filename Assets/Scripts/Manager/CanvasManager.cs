@@ -66,6 +66,7 @@ public class CanvasManager : MonoBehaviour
             else
             {
                 SetMenu(MenuType.PauseMenu);
+                AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.pauseSound, gameObject, AudioPlayback.Instance.sfxMixer);
             }
         }
     }
@@ -95,8 +96,6 @@ public class CanvasManager : MonoBehaviour
             mainMenuButton.onClick.RemoveAllListeners();
         if (livesText)
             GameManager.Instance.OnLivesChanged.RemoveAllListeners();
-
-        Time.timeScale = 1f;
     }
 
     void SetMenu(MenuType type)
@@ -104,7 +103,5 @@ public class CanvasManager : MonoBehaviour
         if (mainMenu) mainMenu.SetActive(type == MenuType.MainMenu);
         if (settingsMenu) settingsMenu.SetActive(type == MenuType.SettingsMenu);
         if (pauseMenu) pauseMenu.SetActive(type == MenuType.PauseMenu);
-
-        Time.timeScale = (type == MenuType.PauseMenu) ? 0f : 1f;
     }
 }

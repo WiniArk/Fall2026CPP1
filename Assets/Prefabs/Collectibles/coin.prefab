@@ -153,3 +153,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimplePickup
   type: 0
+  pickupSound: {fileID: 8300000, guid: 29fa00551c322254c95666a3905f9b0d, type: 3}

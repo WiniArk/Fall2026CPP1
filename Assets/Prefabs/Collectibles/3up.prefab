@@ -259,4 +259,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24b4bc17c2d06594487a2067d58fac81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Life
+  pickupSound: {fileID: 8300000, guid: c2e519da1280f3840a024eb42f9f1758, type: 3}
   lifeAmount: 3

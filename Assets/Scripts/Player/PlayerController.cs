@@ -124,6 +124,7 @@ public class PlayerController : MonoBehaviour
             isDashing = true;
             rb.gravityScale = 0f;
             rb.AddForceX(-velocity.x, ForceMode2D.Impulse);
+            AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.fireSound, gameObject, AudioPlayback.Instance.sfxMixer);
         }; // Apply recoil force when a shot is fired
     }
 
@@ -132,6 +133,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Time.timeScale == 0f) return;
         
+        AnimatorStateInfo stateInfo = anim.GetCurrentAnimatorStateInfo(0);
         gndChk.CheckGround();
 
         //collect inputs for current frame
@@ -151,6 +153,7 @@ public class PlayerController : MonoBehaviour
                 gndChk.SetGroundAfterJump();
                 rb.linearVelocityY = 0f;
                 rb.AddForceY(jumpForce, ForceMode2D.Impulse);
+                AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.jumpSound, gameObject, AudioPlayback.Instance.sfxMixer);
             }
 
             if (dashInput && !isDashing)
@@ -183,8 +186,14 @@ public class PlayerController : MonoBehaviour
         if (fireInput)
         {
             anim.SetTrigger("attack");
+            //Debug.LogError("PlayerController: Fire input detected");
+            rb.linearVelocityY = 0f; // Reset vertical velocity when firing
         }
-        anim.SetFloat("YVel", rb.linearVelocityY);
+        
+        if (!stateInfo.IsName("Attack") && !fireInput)
+        {
+            anim.SetFloat("YVel", rb.linearVelocityY);
+        }
     }
 
     void SpriteFlip(float moveX) => sr.flipX = (moveX < 0f);
@@ -234,6 +243,7 @@ public class PlayerController : MonoBehaviour
                 enemy.TakeDamage(0, DamageType.JumpedOn);
                 rb.linearVelocityY = 0;
                 rb.AddForceY(jumpForce, ForceMode2D.Impulse);
+                AudioPlayback.Instance.RequestOneShotSound(AudioPlayback.Instance.stompSound, gameObject, AudioPlayback.Instance.sfxMixer);
             }
         }
     }

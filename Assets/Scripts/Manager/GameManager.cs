@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Events;
 
+[DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
 {
     #region Singleton Pattern
@@ -11,11 +12,9 @@ public class GameManager : MonoBehaviour
     #endregion
 
     #region Lives and Score
-    public int maxLives = 9;
-
-    // Notify the UI whenever lives change
+    
     public UnityEvent<int> OnLivesChanged = new UnityEvent<int>();
-
+    public int maxLives = 9;
     private int _lives = 3;
     public int lives
     {
@@ -41,8 +40,8 @@ public class GameManager : MonoBehaviour
                 _lives = value;
             }
 
-            OnLivesChanged.Invoke(_lives);
             Debug.Log($"Lives have changed to {_lives}");
+            OnLivesChanged?.Invoke(_lives);
         }
     }
 
@@ -95,13 +94,6 @@ public class GameManager : MonoBehaviour
             string curSceneName = SceneManager.GetActiveScene().name;
             string sceneToLoad = (curSceneName == "Title") ? "Game" : "Title";
 
-            //Resert player stats when starting a new game 
-            if (curSceneName == "Title")
-            {
-                _lives = 3;
-                _score = 0;
-            }
-
             SceneManager.LoadScene(sceneToLoad);
         }
 
@@ -113,6 +105,7 @@ public class GameManager : MonoBehaviour
 
     public void SpawnPlayer(Vector3 pos)
     {
+        RestartStats();
         playerInstance = Instantiate(playerPrefab, pos, Quaternion.identity);
         UpdateCheckpoint(pos);
         OnPlayerSpawned?.Invoke(playerInstance);
@@ -126,13 +119,29 @@ public class GameManager : MonoBehaviour
     private void GameOver()
     {
         Debug.Log("Game Over Triggered");
+
+        AudioPlayback.Instance.RequestOneShotSound(
+            AudioPlayback.Instance.gameOverSound,
+            AudioPlayback.Instance.gameObject,
+            AudioPlayback.Instance.sfxMixer);
+
         SceneManager.LoadScene("GameOver");
         //game over scene switching logic can happen here
     }
 
     private void Respawn()
     {
+        AudioPlayback.Instance.RequestOneShotSound(
+            AudioPlayback.Instance.playerDeathSound, 
+            AudioPlayback.Instance.sfxMixer);
+
         playerInstance.transform.position = currentCheckpoint;
         OnPlayerRespawned?.Invoke(playerInstance);
+    }
+
+    void RestartStats()
+    {
+        lives = 3;
+        score = 0;
     }
 }
